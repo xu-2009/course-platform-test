@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Online Course Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrapper">
+            <a href="/" class="brand">CourseFlow</a>
+            <nav class="navbar">
+                <a href="/" class="{% if active_page == 'home' %}active{% endif %}">Home</a>
+                <a href="/courses" class="{% if active_page == 'courses' %}active{% endif %}">Courses</a>
+                <a href="/pricing" class="{% if active_page == 'pricing' %}active{% endif %}">Pricing</a>
+                <a href="/contact" class="{% if active_page == 'contact' %}active{% endif %}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-section">
+        <div class="container">
+            <div class="section-heading">
+                <span class="eyebrow">Simple Plans</span>
+                <h1>Pricing that grows with your learning</h1>
+                <p>Pick the plan that matches your goals, whether you are getting started or going all in.</p>
+            </div>
+
+            <div class="card-grid three-cols">
+                {% for plan in plans %}
+                <div class="pricing-card {% if plan.name == 'Pro' %}featured-plan{% endif %}">
+                    {% if plan.name == 'Pro' %}
+                    <div class="badge">Most Popular</div>
+                    {% endif %}
+                    <h3>{{ plan.name }}</h3>
+                    <div class="price">{{ plan.price }}</div>
+                    <ul class="feature-list">
+                        {% for feature in plan.features %}
+                        <li>{{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+                    <a href="/contact" class="btn {% if plan.name == 'Pro' %}btn-primary{% else %}btn-secondary{% endif %}">Choose Plan</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</body>
+</html>

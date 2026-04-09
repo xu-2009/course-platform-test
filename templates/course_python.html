@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Course - Online Course Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrapper">
+            <a href="/" class="brand">CourseFlow</a>
+            <nav class="navbar">
+                <a href="/" class="{% if active_page == 'home' %}active{% endif %}">Home</a>
+                <a href="/courses" class="{% if active_page == 'courses' %}active{% endif %}">Courses</a>
+                <a href="/pricing" class="{% if active_page == 'pricing' %}active{% endif %}">Pricing</a>
+                <a href="/contact" class="{% if active_page == 'contact' %}active{% endif %}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-section">
+        <div class="container">
+            <div class="detail-layout">
+                <div class="detail-main">
+                    <span class="eyebrow">Featured Course</span>
+                    <h1>Python for Beginners</h1>
+                    <p class="lead">
+                        Start your programming journey with a practical Python course designed for complete beginners.
+                        You will learn core programming concepts, write clean code, and build a real project step by step.
+                    </p>
+
+                    <div class="detail-card">
+                        <h2>Course Overview</h2>
+                        <p>
+                            This course focuses on clarity, hands-on practice, and real understanding. By the end,
+                            you will feel comfortable reading Python code, solving small problems, and building simple applications.
+                        </p>
+                    </div>
+
+                    <div class="detail-card">
+                        <h2>Course Outline</h2>
+                        <ul class="outline-list">
+                            {% for item in outline %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <a href="/contact" class="btn btn-primary">Enroll Now</a>
+                </div>
+
+                <aside class="sidebar-card">
+                    <h3>What you'll get</h3>
+                    <ul class="check-list">
+                        <li>Beginner-friendly lessons</li>
+                        <li>Practice exercises</li>
+                        <li>Project-based learning</li>
+                        <li>Structured learning path</li>
+                    </ul>
+                </aside>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

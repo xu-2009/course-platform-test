@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Course Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrapper">
+            <a href="/" class="brand">CourseFlow</a>
+            <nav class="navbar">
+                <a href="/" class="{% if active_page == 'home' %}active{% endif %}">Home</a>
+                <a href="/courses" class="{% if active_page == 'courses' %}active{% endif %}">Courses</a>
+                <a href="/pricing" class="{% if active_page == 'pricing' %}active{% endif %}">Pricing</a>
+                <a href="/contact" class="{% if active_page == 'contact' %}active{% endif %}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <span class="eyebrow">Online Course Platform</span>
+                    <h1>Learn Smarter Online</h1>
+                    <p>Practical courses for students and professionals</p>
+                    <a href="/courses" class="btn btn-primary">Browse Courses</a>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-metric">
+                        <strong>120+</strong>
+                        <span>Practical lessons</span>
+                    </div>
+                    <div class="hero-metric">
+                        <strong>30k+</strong>
+                        <span>Active learners</span>
+                    </div>
+                    <div class="hero-metric">
+                        <strong>4.9/5</strong>
+                        <span>Average rating</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Why learners choose us</h2>
+                    <p>Everything you need to build modern, career-ready skills.</p>
+                </div>
+                <div class="card-grid three-cols">
+                    <div class="feature-card">
+                        <div class="icon-circle">01</div>
+                        <h3>Expert Instructors</h3>
+                        <p>Learn from industry professionals who explain concepts clearly and practically.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-circle">02</div>
+                        <h3>Flexible Learning</h3>
+                        <p>Study at your own pace with a structured experience that fits your schedule.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-circle">03</div>
+                        <h3>Real Projects</h3>
+                        <p>Build portfolio-ready work that helps you apply knowledge in realistic scenarios.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
